@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roles — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">🛡️ Roles &amp; Access</span>
+  <span class="header-module">roles</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('roles','Roles')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('roles')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Role Definitions</div>
+    <div id="s-roles"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Permission Enforcement</div>
+    <div id="s-perms"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-roles', [
+  'Roles page lists all defined roles (Admin, Doctor, Receptionist, etc.)',
+  'Each role shows the list of assigned permissions',
+  '"Add Role" creates a new role with selected permissions',
+  'Editing a role saves permission changes correctly',
+  'Deleting a role with no assigned users works',
+  'Deleting a role that has assigned users shows a warning',
+], 'roles');
+
+buildChecklist('s-perms', [
+  'Admin role can access all pages including Settings and Staff',
+  'Doctor role can access patients and appointments but not Settings',
+  'Receptionist role cannot access Reports (if restricted)',
+  'API route for a restricted module returns 403 for lower role',
+  'Sidebar nav items are hidden for modules the user cannot access',
+  'Permission changes take effect on next login (or immediately)',
+  'Super-admin cannot be deleted or have admin removed from role',
+  'Role shown in user menu matches the assigned role from DB',
+], 'roles');
+</script>
+</body>
+</html>

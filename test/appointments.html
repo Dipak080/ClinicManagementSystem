@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Appointments — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">📅 Appointments</span>
+  <span class="header-module">appointments</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('appointments','Appointments')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('appointments')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Appointment List</div>
+    <div id="s-list"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Book Appointment</div>
+    <div id="s-book"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Status Management</div>
+    <div id="s-status"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Visit / Consultation</div>
+    <div id="s-visit"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-list', [
+  'Appointments page loads with a list/calendar view',
+  'Today\'s appointments are highlighted or shown first',
+  'Appointment list shows: patient name, date, time, status',
+  'Date filter narrows appointments to selected date',
+  'Search by patient name finds appointments correctly',
+], 'appointments');
+
+buildChecklist('s-book', [
+  '"New Appointment" button opens scheduling modal/form',
+  'Patient selector (search or dropdown) works correctly',
+  'Date and time pickers work and save correctly',
+  'Booking without selecting a patient shows a validation error',
+  'Successfully booked appointment appears in the list',
+  'Double-booking same time slot shows a warning or is blocked',
+], 'appointments');
+
+buildChecklist('s-status', [
+  'Status can be changed: Pending → Confirmed',
+  'Status can be changed: Confirmed → Completed',
+  'Status can be changed to Cancelled with confirmation',
+  'Status badge colour updates immediately after change',
+], 'appointments');
+
+buildChecklist('s-visit', [
+  '"Start Visit" / mark as seen button is accessible from appointment',
+  'Starting a visit generates a visit bill with the configured visit fee',
+  'Visit fee from billing settings is applied correctly',
+  'Completing a visit updates the appointment status to Completed',
+], 'appointments');
+</script>
+</body>
+</html>

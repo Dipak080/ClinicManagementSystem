@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Doctor Consultancy — Test Suite</title>
+<link rel="stylesheet" href="_style.css" />
+<style>
+  body { padding: 0; }
+  .hero { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 40px 24px 32px; text-align: center; border-bottom: 1px solid #334155; }
+  .hero h1 { font-size: 28px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; }
+  .hero p { color: #64748b; font-size: 15px; }
+  .hero-badge { display: inline-block; background: #3b82f6; color: white; font-size: 12px; padding: 3px 12px; border-radius: 20px; margin-bottom: 16px; }
+  .overall { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 20px 24px; margin: 24px auto; max-width: 860px; }
+  .overall-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #64748b; margin-bottom: 10px; }
+  .overall-bar-bg { background: #334155; border-radius: 4px; height: 8px; margin-bottom: 10px; }
+  #overall-bar { background: linear-gradient(90deg, #22c55e, #0ea5e9); height: 8px; border-radius: 4px; width: 0%; transition: width .4s; }
+  #overall-stats { font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .content { max-width: 860px; margin: 0 auto; padding: 0 16px 40px; }
+  .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8; margin: 28px 0 14px; padding-left: 10px; border-left: 3px solid #3b82f6; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Testing Dashboard</div>
+  <h1>Doctor Consultancy System</h1>
+  <p>Interactive A–Z test checklist • Click any module to begin testing</p>
+</div>
+
+<div class="overall content">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+    <div class="overall-title" style="margin:0">Overall Progress</div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="exportAll()" class="btn btn-export" style="font-size:12px;padding:5px 12px;">Export All</button>
+      <button onclick="resetAll()" class="btn btn-reset" style="font-size:12px;padding:5px 12px;">Reset All</button>
+    </div>
+  </div>
+  <div class="overall-bar-bg"><div id="overall-bar"></div></div>
+  <div id="overall-stats"><span style="color:#64748b">Loading…</span></div>
+</div>
+
+<div class="content">
+  <div class="section-title">Test Modules</div>
+  <div class="module-grid" id="grid"></div>
+
+  <div class="section-title" style="margin-top:36px">Reset Database (Clinical Data)</div>
+  <a href="reset-db.html" style="display:flex;align-items:center;gap:16px;background:#2d0b0b;border:1px solid #991b1b;border-radius:12px;padding:18px 22px;text-decoration:none;transition:border-color .15s;" onmouseover="this.style.borderColor='#ef4444'" onmouseout="this.style.borderColor='#991b1b'">
+    <span style="font-size:28px">🗑️</span>
+    <div>
+      <div style="font-size:15px;font-weight:700;color:#fca5a5;margin-bottom:3px;">Reset All Clinical Data</div>
+      <div style="font-size:12px;color:#7f1d1d;">Deletes patients · consultations · billing · followups via API — keeps settings, staff, and master data</div>
+    </div>
+    <span style="margin-left:auto;color:#ef4444;font-size:18px;">→</span>
+  </a>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+const MODULES = [
+  { file: 'auth.html',         icon: '🔐', title: 'Authentication',    count: 17 },
+  { file: 'dashboard.html',    icon: '📊', title: 'Dashboard',         count: 11 },
+  { file: 'patients.html',     icon: '👤', title: 'Patients',          count: 24 },
+  { file: 'appointments.html', icon: '📅', title: 'Appointments',      count: 19 },
+  { file: 'billing.html',      icon: '💰', title: 'Billing & Invoices', count: 35 },
+  { file: 'particulars.html',  icon: '🏷️', title: 'Particulars',      count: 16 },
+  { file: 'followups.html',    icon: '🔔', title: 'Follow-ups',        count: 15 },
+  { file: 'reports.html',      icon: '📈', title: 'Reports',           count: 10 },
+  { file: 'staff.html',        icon: '👥', title: 'Staff',             count: 15 },
+  { file: 'roles.html',        icon: '🛡️', title: 'Roles & Access',   count: 14 },
+  { file: 'settings.html',     icon: '⚙️', title: 'Settings',         count: 18 },
+  { file: 'responsive.html',   icon: '📱', title: 'Responsive / Mobile', count: 18 },
+];
+
+const grid = document.getElementById('grid');
+let totalPass = 0, totalFail = 0, totalSkip = 0, totalAll = 0;
+
+MODULES.forEach(mod => {
+  const store = getStore(mod.file.replace('.html',''));
+  let pass = 0, fail = 0, skip = 0;
+  for (let i = 0; i < mod.count; i++) {
+    const s = store['item_' + i]?.state;
+    if (s === 'pass') pass++;
+    else if (s === 'fail') fail++;
+    else if (s === 'skip') skip++;
+  }
+  totalPass += pass; totalFail += fail; totalSkip += skip; totalAll += mod.count;
+  const tested = pass + fail + skip;
+  const pct = mod.count ? Math.round(tested / mod.count * 100) : 0;
+
+  const card = document.createElement('a');
+  card.href = mod.file;
+  card.className = 'module-card';
+  card.innerHTML = `
+    <div class="module-card-icon">${mod.icon}</div>
+    <div class="module-card-title">${mod.title}</div>
+    <div class="module-card-count">${tested}/${mod.count} tested
+      ${pass ? `· <span style="color:#22c55e">${pass}✓</span>` : ''}
+      ${fail ? `· <span style="color:#ef4444">${fail}✗</span>` : ''}
+    </div>
+    <div class="module-card-bar-bg"><div class="module-card-bar" style="width:${pct}%"></div></div>`;
+  grid.appendChild(card);
+});
+
+// Overall bar
+const overallPct = totalAll ? Math.round((totalPass + totalFail + totalSkip) / totalAll * 100) : 0;
+document.getElementById('overall-bar').style.width = overallPct + '%';
+document.getElementById('overall-stats').innerHTML =
+  `<span style="color:#22c55e">✓ ${totalPass} pass</span>
+   <span style="color:#ef4444">✗ ${totalFail} fail</span>
+   <span style="color:#f59e0b">— ${totalSkip} skip</span>
+   <span style="color:#94a3b8">○ ${totalAll - totalPass - totalFail - totalSkip} untested</span>
+   <strong style="color:#e2e8f0">${overallPct}% done (${totalPass+totalFail+totalSkip}/${totalAll})</strong>`;
+
+function resetAll() {
+  if (!confirm('Reset ALL test results across every module? This cannot be undone.')) return;
+  MODULES.forEach(mod => localStorage.removeItem('test_' + mod.file.replace('.html','')));
+  location.reload();
+}
+
+function exportAll() {
+  const STATE_LABELS = { untested: '○', pass: '✓', fail: '✗', skip: '—' };
+  let txt = 'Doctor Consultancy — Full Test Report\n' + new Date().toLocaleString() + '\n';
+  txt += '='.repeat(60) + '\n\n';
+  MODULES.forEach(mod => {
+    const page = mod.file.replace('.html','');
+    const store = getStore(page);
+    let pass = 0, fail = 0, skip = 0;
+    for (let i = 0; i < mod.count; i++) {
+      const s = store['item_' + i]?.state || 'untested';
+      if (s === 'pass') pass++; else if (s === 'fail') fail++; else if (s === 'skip') skip++;
+    }
+    txt += `${mod.icon} ${mod.title.toUpperCase()} (${pass}✓ ${fail}✗ ${skip}— / ${mod.count})\n`;
+    for (let i = 0; i < mod.count; i++) {
+      const s = store['item_' + i]?.state || 'untested';
+      const n = store['item_' + i]?.note || '';
+      txt += `  [${STATE_LABELS[s]}] ${String(i+1).padStart(2,'0')}`;
+      if (n) txt += ` — ${n}`;
+      txt += '\n';
+    }
+    txt += '\n';
+  });
+  const blob = new Blob([txt], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'test_report_full.txt';
+  a.click();
+}
+</script>
+</body>
+</html>

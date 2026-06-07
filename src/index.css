@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ── Theme CSS variables ─────────────────────────────────────────────────── */
+:root {
+  --bg-page:    #f1f5f9;
+  --bg-card:    #ffffff;
+  --bg-subtle:  #f8fafc;
+  --border:     #e2e8f0;
+  --border-sub: #f1f5f9;
+  --txt-primary:#1e293b;
+  --txt-muted:  #64748b;
+  --txt-faint:  #94a3b8;
+}
+
+html.dark {
+  --bg-page:    #0f172a;
+  --bg-card:    #1e293b;
+  --bg-subtle:  #162032;
+  --border:     #334155;
+  --border-sub: #1e293b;
+  --txt-primary:#f1f5f9;
+  --txt-muted:  #94a3b8;
+  --txt-faint:  #64748b;
+}
+
+html.compact {
+  --spacing-scale: 0.85;
+}
+
+/* ── Dark mode overrides for Tailwind utility classes ────────────────────── */
+html.dark body {
+  background-color: var(--bg-page);
+  color: var(--txt-primary);
+}
+
+html.dark .bg-white                    { background-color: var(--bg-card)    !important; }
+html.dark .bg-slate-50                 { background-color: var(--bg-subtle)  !important; }
+html.dark .bg-slate-100                { background-color: #1e2d42           !important; }
+html.dark .border-slate-200            { border-color:     var(--border)     !important; }
+html.dark .border-slate-100            { border-color:     var(--border-sub) !important; }
+html.dark .text-slate-800              { color: #f1f5f9   !important; }
+html.dark .text-slate-700              { color: #e2e8f0   !important; }
+html.dark .text-slate-600              { color: #cbd5e1   !important; }
+html.dark .text-slate-500              { color: #94a3b8   !important; }
+html.dark .text-slate-400              { color: #64748b   !important; }
+html.dark .hover\:bg-slate-50:hover    { background-color: var(--bg-subtle)  !important; }
+html.dark .hover\:bg-slate-100:hover   { background-color: #1e2d42           !important; }
+html.dark .bg-\[\#F1F5F9\]            { background-color: var(--bg-page)    !important; }
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #1e293b !important;
+  border-color: #334155     !important;
+  color: #f1f5f9            !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #64748b !important; }
+
+/* ── Global animations ───────────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.animate-fade-in  { animation: fade-in  0.22s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-slide-up { animation: slide-up 0.28s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-scale-in { animation: scale-in 0.2s  cubic-bezier(0.16,1,0.3,1) both; }
+.animate-slide-down { animation: slide-down 0.2s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* Smooth focus ring on all inputs */
+input:focus, textarea:focus, select:focus {
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* Button press micro-animation */
+button:active:not(:disabled) {
+  transform: scale(0.97);
+  transition: transform 0.08s;
+}
+
+/* ── Compact mode ────────────────────────────────────────────────────────── */
+html.compact .p-6  { padding: 1rem   !important; }
+html.compact .p-5  { padding: 0.875rem !important; }
+html.compact .py-4 { padding-top: 0.625rem; padding-bottom: 0.625rem !important; }
+html.compact .gap-5{ gap: 0.875rem   !important; }
+
+/* ── Layout: Elevated — drop shadows replace card borders ─────────────────── */
+html[data-layout="elevated"] .bg-white.border-slate-200 {
+  border-color: transparent !important;
+  box-shadow: 0 4px 20px -2px rgba(0,0,0,0.09), 0 1px 6px -1px rgba(0,0,0,0.05) !important;
+}
+html[data-layout="elevated"] .bg-white.border-slate-100 {
+  border-color: transparent !important;
+}
+
+/* ── Layout: Minimal — borderless, open white canvas ─────────────────────── */
+html[data-layout="minimal"] .bg-white.border-slate-200 {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-layout="minimal"] .border-slate-100 {
+  border-color: #f1f5f9 !important;
+}
+
+/* ── Layout: Bordered — strong structural borders ─────────────────────────── */
+html[data-layout="bordered"] .border-slate-200 {
+  border-color: #94a3b8 !important;
+}
+html[data-layout="bordered"] .border-slate-100 {
+  border-color: #cbd5e1 !important;
+}
+
+/* ── Dark mode × layout overrides ──────────────────────────────────────────── */
+html.dark[data-layout="elevated"] .bg-white.border-slate-200 {
+  box-shadow: 0 4px 20px -2px rgba(0,0,0,0.4), 0 1px 6px -1px rgba(0,0,0,0.2) !important;
+}

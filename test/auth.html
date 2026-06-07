@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auth — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">🔐 Authentication</span>
+  <span class="header-module">auth</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('auth','Authentication')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('auth')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Login</div>
+    <div id="section-login"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Session & Security</div>
+    <div id="section-session"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Logout</div>
+    <div id="section-logout"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('section-login', [
+  'Login page loads at / or /login without error',
+  'Valid email + correct password → redirects to dashboard',
+  'Invalid password shows an error message (not a blank page)',
+  'Empty email field shows validation error',
+  'Empty password field shows validation error',
+  'Incorrect email (non-existent) shows proper error',
+], 'auth');
+
+buildChecklist('section-session', [
+  'Auth token is stored (localStorage / cookie) after login',
+  'Refreshing any protected page keeps user logged in',
+  'Navigating directly to /dashboard while logged in works',
+  'Navigating directly to /dashboard while logged out redirects to login',
+  'API calls include Authorization: Bearer <token> header',
+], 'auth');
+
+buildChecklist('section-logout', [
+  'Logout button is visible in sidebar / user menu',
+  'Clicking logout clears token and redirects to login',
+  'After logout, pressing back button does not restore session',
+  'After logout, navigating to a protected page redirects to login',
+  'Logout API call returns 200 (token invalidated server-side)',
+  'Logging in again after logout works correctly',
+], 'auth');
+</script>
+</body>
+</html>

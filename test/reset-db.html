@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reset Database — Doctor Consultancy</title>
+<link rel="stylesheet" href="_style.css" />
+<style>
+  .reset-card {
+    background: #1e293b; border: 1px solid #334155; border-radius: 16px;
+    padding: 32px; max-width: 620px; margin: 32px auto;
+  }
+  .reset-title { font-size: 20px; font-weight: 800; color: #f8fafc; margin-bottom: 6px; }
+  .reset-sub   { font-size: 13px; color: #64748b; margin-bottom: 24px; line-height: 1.6; }
+
+  .how-box {
+    background: #0f172a; border: 1px solid #1e3a5f; border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 20px;
+  }
+  .how-title { font-size: 11px; font-weight: 700; color: #3b82f6; text-transform: uppercase;
+               letter-spacing: .08em; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .how-steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .how-steps li {
+    counter-increment: step; font-size: 12px; color: #94a3b8;
+    padding: 6px 0 6px 28px; position: relative;
+    border-bottom: 1px solid #1e293b; line-height: 1.5;
+  }
+  .how-steps li:last-child { border-bottom: none; }
+  .how-steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 5px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #1e40af; color: #93c5fd; font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .how-steps li strong { color: #e2e8f0; }
+  .how-steps code { font-family: monospace; font-size: 11px; background: #1e293b; color: #7dd3fc; padding: 1px 5px; border-radius: 4px; }
+
+  .field-label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .field-input {
+    width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    color: #e2e8f0; font-size: 13px; padding: 10px 14px; outline: none;
+    font-family: monospace; box-sizing: border-box; transition: border-color .15s;
+  }
+  .field-input:focus { border-color: #3b82f6; }
+  .token-row { display: flex; gap: 8px; align-items: flex-start; }
+  .token-row .field-input { flex: 1; }
+  .btn-test {
+    height: 40px; padding: 0 14px; border: 1px solid #334155; border-radius: 10px;
+    background: #0f172a; color: #94a3b8; font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: all .15s; flex-shrink: 0;
+  }
+  .btn-test:hover { border-color: #3b82f6; color: #7dd3fc; }
+  .btn-test:disabled { opacity: .4; cursor: not-allowed; }
+  .token-status { font-size: 12px; margin-top: 6px; min-height: 18px; }
+  .save-note { font-size: 11px; color: #475569; margin-top: 5px; }
+  .save-note a { color: #60a5fa; cursor: pointer; text-decoration: underline; }
+
+  /* ── Cards ── */
+  .groups-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+  .group-card {
+    background: #0f172a; border: 2px solid #334155; border-radius: 12px;
+    padding: 14px 16px; cursor: pointer; transition: all .15s; user-select: none;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .group-card input[type=checkbox] { display: none; }
+  .group-check {
+    width: 18px; height: 18px; border: 2px solid #475569; border-radius: 5px;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    margin-top: 1px; transition: all .15s;
+  }
+  .group-check svg { display: none; }
+  .group-info { flex: 1; }
+  .group-name { font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+  .tbl-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tbl {
+    font-size: 10px; font-family: monospace; font-weight: 600;
+    padding: 2px 7px; border-radius: 4px;
+    background: #1e293b; color: #94a3b8; border: 1px solid #334155;
+  }
+
+  /* Clinical — red when selected */
+  .group-card.clinical:hover  { border-color: #3b82f6; }
+  .group-card.clinical.on     { border-color: #dc2626; background: #1a0808; }
+  .group-card.clinical.on .group-check { background: #dc2626; border-color: #dc2626; }
+  .group-card.clinical.on .group-check svg { display: block; }
+  .group-card.clinical.on .tbl { background: #2d0b0b; color: #fca5a5; border-color: #7f1d1d; }
+
+  /* Master — orange when selected */
+  .group-card.master:hover  { border-color: #3b82f6; }
+  .group-card.master.on     { border-color: #d97706; background: #1c1002; }
+  .group-card.master.on .group-check { background: #d97706; border-color: #d97706; }
+  .group-card.master.on .group-check svg { display: block; }
+  .group-card.master.on .tbl { background: #1c1002; color: #fcd34d; border-color: #92400e; }
+
+  /* Users — always locked */
+  .group-card.locked { border-color: #334155; background: #0f172a; cursor: not-allowed; opacity: .55; }
+  .group-card.locked:hover { border-color: #334155; }
+  .lock-badge {
+    font-size: 9px; font-weight: 700; color: #475569; background: #1e293b;
+    border: 1px solid #334155; border-radius: 4px; padding: 1px 5px; margin-bottom: 6px; display: inline-block;
+  }
+
+  .group-actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .btn-sm {
+    font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+    border: 1px solid #334155; background: #0f172a; color: #94a3b8;
+    font-weight: 600; transition: all .15s;
+  }
+  .btn-sm:hover { border-color: #3b82f6; color: #7dd3fc; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-label span { flex: 1; height: 1px; background: #334155; }
+
+  .divider { border: none; border-top: 1px solid #334155; margin: 20px 0; }
+
+  .big-btn {
+    width: 100%; padding: 14px; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 20px;
+    transition: opacity .15s, transform .1s;
+  }
+  .big-btn:hover:not(:disabled) { opacity: .88; transform: translateY(-1px); }
+  .big-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  .big-btn-red { background: linear-gradient(135deg,#dc2626,#991b1b); color: #fff; }
+
+  .result-box { margin-top: 18px; border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.8; display: none; }
+  .result-success { background: #052e16; border: 1px solid #166534; color: #86efac; }
+  .result-error   { background: #2d0b0b; border: 1px solid #991b1b; color: #fca5a5; }
+  .result-warn    { background: #1c1400; border: 1px solid #854d0e; color: #fde68a; }
+  .result-item    { color: #94a3b8; font-size: 12px; }
+
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.3);
+             border-top-color: #fff; border-radius: 50%; animation: spin .6s linear infinite;
+             vertical-align: middle; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">🗑️ Reset Database</span>
+</div>
+
+<div class="content" style="max-width:660px;margin:0 auto;padding:16px;">
+<div class="reset-card">
+
+  <div class="reset-title">Reset Database</div>
+  <div class="reset-sub">Check the tables you want to delete. Only your doctor account's records are affected.</div>
+
+  <!-- How-to -->
+  <div class="how-box">
+    <div class="how-title">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      How to get your auth token
+    </div>
+    <ol class="how-steps">
+      <li>Open the app at <strong>http://localhost:3001</strong> and <strong>log in</strong></li>
+      <li>Press <strong>F12</strong> → click the <strong>Application</strong> tab</li>
+      <li>Left sidebar → <strong>Local Storage</strong> → click <strong>http://localhost:3001</strong></li>
+      <li>Click the row with key <code>user</code> → find <code>api_token</code> in the value</li>
+      <li>Copy that token and paste it below</li>
+    </ol>
+  </div>
+
+  <!-- API URL -->
+  <div style="margin-bottom:14px;">
+    <div class="field-label">API Base URL</div>
+    <input id="apiUrl" class="field-input" value="http://localhost/doctor-api/public/api" />
+  </div>
+
+  <!-- Token -->
+  <div style="margin-bottom:20px;">
+    <div class="field-label">Auth Token</div>
+    <div class="token-row">
+      <input id="tokenInput" class="field-input" placeholder="Paste your api_token here…" />
+      <button id="testBtn" class="btn-test" onclick="testToken()">Test Token</button>
+    </div>
+    <div id="tokenStatus" class="token-status"></div>
+    <div class="save-note">Token saved locally — no need to re-paste. <a onclick="clearSaved()">Clear saved token</a></div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── Clinical Data ── -->
+  <div class="section-label" style="color:#f87171;">🗑️ Clinical Data<span></span></div>
+
+  <div class="group-actions">
+    <button class="btn-sm" onclick="selectGroup('clinical')">Select All Clinical</button>
+    <button class="btn-sm" onclick="deselectGroup('clinical')">Deselect All Clinical</button>
+  </div>
+
+  <div class="groups-grid" style="margin-bottom:20px;">
+
+    <label class="group-card clinical on" id="card-patients" onclick="toggle('patients','clinical')">
+      <input type="checkbox" id="chk-patients" checked />
+      <div class="group-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="group-info">
+        <div class="group-name">👤 Patients</div>
+        <div class="tbl-tags"><span class="tbl">patients</span><span class="tbl">patient_history</span></div>
+      </div>
+    </label>
+
+    <label class="group-card clinical on" id="card-consultations" onclick="toggle('consultations','clinical')">
+      <input type="checkbox" id="chk-consultations" checked />
+      <div class="group-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="group-info">
+        <div class="group-name">🩺 Consultations</div>
+        <div class="tbl-tags">
+          <span class="tbl">consultations</span>
+          <span class="tbl">consultation_complaints</span>
+          <span class="tbl">consultation_diagnoses</span>
+          <span class="tbl">consultation_medicines</span>
+          <span class="tbl">consultation_tests</span>
+        </div>
+      </div>
+    </label>
+
+    <label class="group-card clinical on" id="card-billing" onclick="toggle('billing','clinical')">
+      <input type="checkbox" id="chk-billing" checked />
+      <div class="group-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="group-info">
+        <div class="group-name">💰 Billing</div>
+        <div class="tbl-tags"><span class="tbl">billing</span></div>
+      </div>
+    </label>
+
+    <label class="group-card clinical on" id="card-followups" onclick="toggle('followups','clinical')">
+      <input type="checkbox" id="chk-followups" checked />
+      <div class="group-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="group-info">
+        <div class="group-name">🔔 Follow-ups</div>
+        <div class="tbl-tags"><span class="tbl">followups</span><span class="tbl">followup_history</span></div>
+      </div>
+    </label>
+
+  </div>
+
+  <!-- ── Master / Config Data ── -->
+  <div class="section-label" style="color:#fbbf24;">⚠️ Master &amp; Config Data<span></span></div>
+
+  <div class="group-actions">
+    <button class="btn-sm" onclick="selectGroup('master')">Select All Master</button>
+    <button class="btn-sm" onclick="deselectGroup('master')">Deselect All Master</button>
+  </div>
+
+  <div class="groups-grid">
+
+    <label class="group-card master" id="card-staff" onclick="toggle('staff','master')">
+      <input type="checkbox" id="chk-staff" />
+      <div class="group-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="group-info">
+        <div class="group-name">👥 Staff</div>
+        <div class="tbl-tags"><span class="tbl">staff</span></div>
+      </div>
+    </label>
+
+    <label class="group-card master" id="card-clinic_settings" onclick="toggle('clinic_settings','master')">
+      <input type="checkbox" id="chk-clinic_settings" />
+      <div class="group-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="group-info">
+        <div class="group-name">⚙️ Clinic Settings</div>
+        <div class="tbl-tags"><span class="tbl">clinic_settings</span></div>
+      </div>
+    </label>
+
+    <label class="group-card master" id="card-billing_config" onclick="toggle('billing_config','master')">
+      <input type="checkbox" id="chk-billing_config" />
+      <div class="group-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="group-info">
+        <div class="group-name">🏷️ Billing Config</div>
+        <div class="tbl-tags"><span class="tbl">billing_particulars</span><span class="tbl">tax_master</span></div>
+      </div>
+    </label>
+
+    <label class="group-card master" id="card-master_data" onclick="toggle('master_data','master')">
+      <input type="checkbox" id="chk-master_data" />
+      <div class="group-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="group-info">
+        <div class="group-name">🗂️ Master Data</div>
+        <div class="tbl-tags"><span class="tbl">master_data</span></div>
+      </div>
+    </label>
+
+    <label class="group-card master" id="card-templates" onclick="toggle('templates','master')">
+      <input type="checkbox" id="chk-templates" />
+      <div class="group-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="group-info">
+        <div class="group-name">📋 Templates</div>
+        <div class="tbl-tags"><span class="tbl">consultation_templates</span></div>
+      </div>
+    </label>
+
+    <!-- Users — permanently locked -->
+    <div class="group-card locked">
+      <div class="group-check" style="border-color:#334155;">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="group-info">
+        <div class="lock-badge">LOCKED</div>
+        <div class="group-name" style="color:#475569;">🔐 Users</div>
+        <div class="tbl-tags"><span class="tbl">users</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <button id="resetBtn" class="big-btn big-btn-red" onclick="confirmReset()">
+    Reset Selected Data
+  </button>
+
+  <div id="resultBox" class="result-box"></div>
+
+</div>
+</div>
+
+<script>
+const STORAGE_KEY  = 'reset_db_token';
+const CLINICAL     = ['patients','consultations','billing','followups'];
+const MASTER       = ['staff','clinic_settings','billing_config','master_data','templates'];
+const ALL_GROUPS   = [...CLINICAL, ...MASTER];
+
+const GROUP_NAMES  = {
+  patients:'Patients', consultations:'Consultations', billing:'Billing', followups:'Follow-ups',
+  staff:'Staff', clinic_settings:'Clinic Settings', billing_config:'Billing Config',
+  master_data:'Master Data', templates:'Templates',
+};
+
+// ── Token ─────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    document.getElementById('tokenInput').value = saved;
+    setStatus('<span style="color:#f59e0b">⚠ Using saved token — click "Test Token" to verify</span>');
+  }
+  document.getElementById('tokenInput').addEventListener('input', () => {
+    const v = document.getElementById('tokenInput').value.trim();
+    if (v) localStorage.setItem(STORAGE_KEY, v);
+  });
+  updateResetBtn();
+});
+
+function setStatus(html) { document.getElementById('tokenStatus').innerHTML = html; }
+
+function clearSaved() {
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('tokenInput').value = '';
+  setStatus('<span style="color:#94a3b8">Cleared.</span>');
+}
+
+// ── Toggle ────────────────────────────────────────────────────────────────────
+function toggle(g, type) {
+  const chk  = document.getElementById('chk-' + g);
+  const card = document.getElementById('card-' + g);
+  chk.checked = !chk.checked;
+  card.classList.toggle('on', chk.checked);
+  updateResetBtn();
+}
+
+function selectGroup(type) {
+  const list = type === 'clinical' ? CLINICAL : MASTER;
+  list.forEach(g => {
+    document.getElementById('chk-' + g).checked = true;
+    document.getElementById('card-' + g).classList.add('on');
+  });
+  updateResetBtn();
+}
+
+function deselectGroup(type) {
+  const list = type === 'clinical' ? CLINICAL : MASTER;
+  list.forEach(g => {
+    document.getElementById('chk-' + g).checked = false;
+    document.getElementById('card-' + g).classList.remove('on');
+  });
+  updateResetBtn();
+}
+
+function selectedGroups() {
+  return ALL_GROUPS.filter(g => document.getElementById('chk-' + g).checked);
+}
+
+function updateResetBtn() {
+  const sel = selectedGroups();
+  const btn = document.getElementById('resetBtn');
+  if (!sel.length) {
+    btn.textContent = 'Select at least one table group';
+    btn.disabled = true;
+  } else {
+    btn.innerHTML = `Reset: ${sel.map(g => GROUP_NAMES[g]).join(' + ')}`;
+    btn.disabled = false;
+  }
+}
+
+// ── Test token ────────────────────────────────────────────────────────────────
+async function testToken() {
+  const token  = document.getElementById('tokenInput').value.trim();
+  const apiUrl = document.getElementById('apiUrl').value.trim().replace(/\/$/, '');
+  const btn    = document.getElementById('testBtn');
+  if (!token) { setStatus('<span style="color:#fca5a5">⚠ Paste your token first.</span>'); return; }
+  btn.disabled = true; btn.textContent = '…';
+  setStatus('<span style="color:#94a3b8">Testing…</span>');
+  try {
+    const res  = await fetch(`${apiUrl}/clinic/1`, { headers: { Authorization: `Bearer ${token}` } });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok || data.status) {
+      const name = data.data?.clinic_name || data.data?.doctor_name || 'Doctor';
+      localStorage.setItem(STORAGE_KEY, token);
+      setStatus(`<span style="color:#86efac">✓ Token valid — logged in as ${name}</span>`);
+    } else if (res.status === 401) {
+      setStatus('<span style="color:#fca5a5">✗ Invalid or expired token.</span>');
+    } else {
+      setStatus(`<span style="color:#fde68a">⚠ Server responded ${res.status} — check API URL.</span>`);
+    }
+  } catch {
+    setStatus('<span style="color:#fca5a5">✗ Network error — make sure WAMP is running.</span>');
+  }
+  btn.disabled = false; btn.textContent = 'Test Token';
+}
+
+// ── Reset ─────────────────────────────────────────────────────────────────────
+async function confirmReset() {
+  const token  = document.getElementById('tokenInput').value.trim();
+  const apiUrl = document.getElementById('apiUrl').value.trim().replace(/\/$/, '');
+  const groups = selectedGroups();
+  const btn    = document.getElementById('resetBtn');
+  const box    = document.getElementById('resultBox');
+
+  if (!token)    { showResult('error', '⚠ No auth token. Paste your token above first.'); return; }
+  if (!groups.length) { showResult('warn', 'Select at least one group to reset.'); return; }
+
+  const hasMaster = groups.some(g => MASTER.includes(g));
+  const label = groups.map(g => GROUP_NAMES[g]).join(', ');
+
+  let warning = `⚠️ This will permanently delete:\n${label}\n\nThis CANNOT be undone.`;
+  if (hasMaster) warning += '\n\n🚨 WARNING: You are deleting master/config data. This will affect your clinic settings and configuration.';
+  warning += '\n\nContinue?';
+
+  if (!confirm(warning)) return;
+
+  const typed = prompt('Type  RESET  to confirm:');
+  if (typed?.trim() !== 'RESET') { showResult('warn', 'Cancelled — you must type RESET exactly.'); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Resetting…';
+  box.style.display = 'none';
+
+  try {
+    const res  = await fetch(`${apiUrl}/reset/data`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body:    JSON.stringify({ groups }),
+    });
+    const data = await res.json();
+
+    if (data.status) {
+      const rows = (data.cleared || []).map(t => `<div class="result-item">✓ ${t}</div>`).join('');
+      showResult('success',
+        `<strong style="font-size:15px">✓ Reset complete</strong><br/><br/>` +
+        `<div style="margin-bottom:8px;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.05em">Cleared</div>` + rows
+      );
+      btn.innerHTML = '✓ Done — Reset Again';
+    } else {
+      showResult('error', `Error: ${data.message || 'Unknown error.'}`);
+      btn.innerHTML = 'Reset Selected Data';
+    }
+  } catch (err) {
+    showResult('error', `Network error: ${err.message}<br/>Make sure WAMP is running and the API URL is correct.`);
+    btn.innerHTML = 'Reset Selected Data';
+  }
+  btn.disabled = false;
+}
+
+function showResult(type, html) {
+  const box = document.getElementById('resultBox');
+  box.className = `result-box result-${type === 'success' ? 'success' : type === 'warn' ? 'warn' : 'error'}`;
+  box.innerHTML  = html;
+  box.style.display = 'block';
+}
+</script>
+</body>
+</html>

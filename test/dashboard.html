@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">📊 Dashboard</span>
+  <span class="header-module">dashboard</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('dashboard','Dashboard')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('dashboard')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Stat Cards</div>
+    <div id="s-stats"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Recent Activity</div>
+    <div id="s-recent"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Actions</div>
+    <div id="s-actions"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-stats', [
+  'Dashboard loads without errors after login',
+  'Total Patients count card displays a number (not NaN / undefined)',
+  'Total Appointments count card displays a number',
+  'Total Revenue / Billing card displays a number',
+  'Today\'s appointments count is correct',
+], 'dashboard');
+
+buildChecklist('s-recent', [
+  'Recent patients list shows latest entries',
+  'Recent appointments list shows upcoming / recent visits',
+  'Clicking a patient row navigates to that patient\'s detail',
+], 'dashboard');
+
+buildChecklist('s-actions', [
+  '"New Patient" quick-action button opens the Add Patient modal or page',
+  '"New Appointment" quick-action button opens the scheduling flow',
+  'Welcome banner shows the logged-in user\'s name',
+], 'dashboard');
+</script>
+</body>
+</html>

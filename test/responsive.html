@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Responsive — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">📱 Responsive / Mobile</span>
+  <span class="header-module">responsive</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('responsive','Responsive')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('responsive')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+  <p style="font-size:12px;color:#64748b;margin-bottom:20px;">
+    Test these using browser DevTools → Device Mode (F12 → toggle device toolbar).
+    Try 375px wide (iPhone SE), 768px (iPad), and 1280px (desktop).
+  </p>
+
+  <div class="section">
+    <div class="section-title">Mobile (≤ 640px)</div>
+    <div id="s-mobile"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Tablet (641px – 1024px)</div>
+    <div id="s-tablet"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Desktop (≥ 1025px)</div>
+    <div id="s-desktop"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-mobile', [
+  'Hamburger menu button (☰) is visible in top-left on mobile',
+  'Tapping hamburger slides open the mobile drawer from left',
+  'Dark overlay appears behind open mobile drawer',
+  'Tapping overlay (outside drawer) closes the drawer',
+  'X close button inside the drawer closes it',
+  'Sidebar is completely hidden when drawer is closed',
+  'All pages scroll without horizontal overflow on 375px width',
+  'Modals (add patient, billing) are full-width and scrollable on mobile',
+  'Table/list rows do not cut off content on narrow screens',
+  'Print bill modal is readable on mobile',
+], 'responsive');
+
+buildChecklist('s-tablet', [
+  'Sidebar is shown collapsed (slim/icon mode) on tablet',
+  'Content area uses available space correctly on 768px',
+  'No overlapping elements at 768px viewport width',
+], 'responsive');
+
+buildChecklist('s-desktop', [
+  'Full sidebar is visible at 1280px without the hamburger button',
+  'Hamburger button is hidden (md:hidden) on desktop',
+  'Mobile drawer does not appear on desktop (even if state is open)',
+  'Layout matches design intent: sidebar left, content right',
+  'Top Nav layout option shows nav strip across top without sidebar',
+], 'responsive');
+</script>
+</body>
+</html>

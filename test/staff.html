@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Staff — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">👥 Staff</span>
+  <span class="header-module">staff</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('staff','Staff')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('staff')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Staff List</div>
+    <div id="s-list"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Add / Edit / Deactivate</div>
+    <div id="s-crud"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Access Control</div>
+    <div id="s-access"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-list', [
+  'Staff page loads with list of staff members',
+  'Staff list shows: name, email, role, status (active/inactive)',
+  'Search finds staff by name or email',
+  'Active vs Inactive filter works correctly',
+], 'staff');
+
+buildChecklist('s-crud', [
+  '"Add Staff" button opens a form',
+  'Name, email, password, and role are required fields',
+  'Duplicate email shows an appropriate error',
+  'Saved staff member appears in the list',
+  'Edit staff opens pre-filled form',
+  'Changing role saves and applies on next login',
+  'Deactivate staff disables login for that account',
+  'Reactivating a deactivated staff restores access',
+], 'staff');
+
+buildChecklist('s-access', [
+  'Admin can see all staff management options',
+  'Non-admin staff cannot access staff management (403 or hidden)',
+  'Deleted / deactivated staff token is rejected by API (401)',
+], 'staff');
+</script>
+</body>
+</html>

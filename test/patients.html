@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Patients — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">👤 Patients</span>
+  <span class="header-module">patients</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('patients','Patients')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('patients')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Patient List</div>
+    <div id="s-list"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Add Patient</div>
+    <div id="s-add"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Edit & Delete</div>
+    <div id="s-edit"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Patient Detail / History</div>
+    <div id="s-detail"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-list', [
+  'Patient list page loads with table/card view',
+  'Patient list shows: name, phone, age/DOB, registration date',
+  'Search input filters patients by name in real-time',
+  'Search input filters patients by phone number',
+  'Pagination works (if more than one page of patients)',
+  'Empty state shown when no patients match search',
+], 'patients');
+
+buildChecklist('s-add', [
+  '"Add Patient" button opens a modal or form',
+  'Required fields (name, phone) show validation on empty submit',
+  'Valid patient data saves and appears in the list',
+  'Duplicate phone number shows an appropriate error or warning',
+  'Date of birth picker works and saves correctly',
+  'Gender field saves correctly',
+], 'patients');
+
+buildChecklist('s-edit', [
+  'Edit button opens pre-filled form with existing patient data',
+  'Changing name and saving updates the patient row',
+  'Changing phone and saving updates correctly',
+  'Delete button shows a confirmation prompt',
+  'Confirmed delete removes the patient from the list',
+  'Cancelled delete keeps the patient intact',
+], 'patients');
+
+buildChecklist('s-detail', [
+  'Clicking a patient opens their detail / history view',
+  'Visit history is listed in reverse chronological order',
+  'Billing history shows invoices linked to that patient',
+  'Follow-up history is visible in patient detail',
+  'Patient detail page shows correct patient info (name, phone, DOB)',
+  'Appointment history is accessible from patient detail',
+], 'patients');
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Follow-ups — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">🔔 Follow-ups</span>
+  <span class="header-module">followups</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('followups','Follow-ups')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('followups')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Follow-up List</div>
+    <div id="s-list"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Create & Manage</div>
+    <div id="s-manage"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-list', [
+  'Follow-ups page loads without error',
+  'Follow-up list shows: patient name, due date, status, notes',
+  'Overdue follow-ups are visually highlighted (red/orange)',
+  'Filter by date or status narrows results correctly',
+  'Today\'s follow-ups are shown prominently',
+], 'followups');
+
+buildChecklist('s-manage', [
+  '"Add Follow-up" button opens a form/modal',
+  'Patient can be selected from existing patients',
+  'Due date picker works and is required',
+  'Notes field saves correctly',
+  'Saved follow-up appears in the list',
+  'Mark as Done / Complete updates the status',
+  'Delete follow-up removes it with confirmation',
+  'Follow-up linked to a patient appears in patient history',
+  'Dashboard shows count of pending follow-ups',
+  'Completed follow-ups can be viewed in history',
+], 'followups');
+</script>
+</body>
+</html>

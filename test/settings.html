@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">⚙️ Settings</span>
+  <span class="header-module">settings</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('settings','Settings')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('settings')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Clinic Information</div>
+    <div id="s-clinic"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Billing Settings</div>
+    <div id="s-billing"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Dashboard Layout</div>
+    <div id="s-layout"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-clinic', [
+  'Settings page loads without error',
+  'Clinic name, address, phone fields load with saved values',
+  'Editing clinic name and saving shows success toast',
+  'Clinic name change reflects in print bills header',
+  'Logo upload accepts image file and shows preview',
+  'Uploaded logo appears on print bills',
+  'GST number field saves and appears on print bills',
+], 'settings');
+
+buildChecklist('s-billing', [
+  'Billing settings section loads with saved values',
+  '"Tax Calculation Method" toggle shows Exclusive / Inclusive',
+  'Selecting Tax Exclusive saves and billing modal uses exclusive math',
+  'Selecting Tax Inclusive saves and billing modal uses inclusive math',
+  'Visit Fee field saves the correct amount',
+  'Visit fee change applies to new visit bills (not past)',
+  '"Bill Generate" toggle (auto/manual) saves and is respected',
+], 'settings');
+
+buildChecklist('s-layout', [
+  'Dashboard layout options (Full / Slim / Icon / Top Nav) are visible',
+  'Selecting a layout and saving changes the sidebar immediately',
+  'Layout preference persists across page refreshes',
+  'All 4 layout modes render without broken UI elements',
+], 'settings');
+</script>
+</body>
+</html>

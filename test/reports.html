@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reports — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">📈 Reports</span>
+  <span class="header-module">reports</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('reports','Reports')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('reports')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Revenue Reports</div>
+    <div id="s-revenue"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Patient Reports</div>
+    <div id="s-patients"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Filters &amp; Export</div>
+    <div id="s-filters"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-revenue', [
+  'Reports page loads without error',
+  'Revenue summary shows total for selected period',
+  'Revenue chart/graph renders without blank/broken state',
+  'Daily / Weekly / Monthly toggle changes data correctly',
+], 'reports');
+
+buildChecklist('s-patients', [
+  'New patient registrations count for selected period',
+  'Total visit count for selected period is accurate',
+  'Most frequent patients list is visible',
+], 'reports');
+
+buildChecklist('s-filters', [
+  'Date range filter changes report data',
+  'Report data matches billing records for the same period',
+  'Export to CSV / PDF works and contains correct data',
+], 'reports');
+</script>
+</body>
+</html>

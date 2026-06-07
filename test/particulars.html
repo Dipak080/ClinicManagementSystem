@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Particulars — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">🏷️ Particulars</span>
+  <span class="header-module">particulars</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('particulars','Particulars')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('particulars')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Particulars List</div>
+    <div id="s-list"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Add / Edit / Delete</div>
+    <div id="s-crud"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Tax (GST) on Particulars</div>
+    <div id="s-tax"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-list', [
+  'Particulars page is accessible from Sidebar nav item',
+  '"Tax" is NOT a separate sidebar nav item (removed)',
+  'Particulars list shows: name, rate, GST%, status',
+  'Search / filter finds a particular by name',
+], 'particulars');
+
+buildChecklist('s-crud', [
+  '"Add Particular" button opens a form/modal',
+  'Name and rate are required — blank submit shows errors',
+  'GST% field accepts 0 (no tax), 5, 12, 18, 28',
+  'Saved particular appears in the list immediately',
+  'Edit button opens pre-filled form',
+  'Editing rate saves and reflects in new bills',
+  'Delete shows confirmation and removes from list',
+  'Deactivated/inactive particulars do not appear in billing picker',
+], 'particulars');
+
+buildChecklist('s-tax', [
+  'Particular with GST% > 0 shows tax line in billing modal',
+  'Particular with GST% = 0 shows no tax line in billing modal',
+  'GST column in particulars list displays correct percentage',
+  'Tax rate change on a particular updates future bills (not past)',
+], 'particulars');
+</script>
+</body>
+</html>

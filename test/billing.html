@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Billing — Test</title>
+<link rel="stylesheet" href="_style.css" />
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="header-back">← Back</a>
+  <span class="header-title">💰 Billing &amp; Invoices</span>
+  <span class="header-module">billing</span>
+  <div class="header-actions">
+    <button class="btn btn-export" onclick="exportResults('billing','Billing')">Export</button>
+    <button class="btn btn-reset" onclick="resetAll('billing')">Reset</button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+  <div id="progress-stats"></div>
+</div>
+
+<div class="content">
+  <div class="legend">
+    <span><span class="dot" style="background:#4b5563"></span> Click badge to cycle</span>
+    <span><span class="dot" style="background:#22c55e"></span> Pass</span>
+    <span><span class="dot" style="background:#ef4444"></span> Fail</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Skip</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Invoice List</div>
+    <div id="s-list"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Create Bill</div>
+    <div id="s-create"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Particular Bill (GST / Tax)</div>
+    <div id="s-gst"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Visit Bill</div>
+    <div id="s-visit"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Edit & Delete</div>
+    <div id="s-edit"></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Print Bill</div>
+    <div id="s-print"></div>
+  </div>
+</div>
+
+<script src="_shared.js"></script>
+<script>
+buildChecklist('s-list', [
+  'Billing page loads with invoice list',
+  'Invoice list shows: invoice #, patient name, amount, date, type',
+  'Filter by date range returns correct invoices',
+  'Search by patient name finds invoices',
+  'Invoice type (Visit / Particular) is clearly distinguished',
+], 'billing');
+
+buildChecklist('s-create', [
+  '"New Particular Bill" button opens the billing modal',
+  'Patient selector autocomplete finds patients by name',
+  'Adding a particular item populates rate and GST% from catalogue',
+  'Quantity can be changed; total updates instantly',
+  'Multiple items can be added to one bill',
+  'Removing an item recalculates the total correctly',
+  'Save creates the invoice and it appears in the list',
+], 'billing');
+
+buildChecklist('s-gst', [
+  'Tax Exclusive mode: total = subtotal + (subtotal × GST%)',
+  'Tax Inclusive mode: total unchanged, GST extracted from price',
+  'GST % = 0 items show no tax line (no ₹0.00 row)',
+  'Mixed GST% items each show correct individual tax',
+  'Grand total row is correct for both tax modes',
+  'Tax mode setting (Exclusive / Inclusive) is respected from Settings',
+], 'billing');
+
+buildChecklist('s-visit', [
+  'Visit bill is auto-generated when a visit is started',
+  'Visit bill uses the configured visit fee from Settings',
+  'Visit bill does NOT show a GST / tax breakdown row',
+  'Visit fee interval (per visit / monthly) is respected',
+], 'billing');
+
+buildChecklist('s-edit', [
+  'Edit bill opens pre-filled modal with existing items',
+  'Changing item rate recalculates totals',
+  'Adding a new item to an existing bill saves correctly',
+  'Delete bill shows confirmation prompt',
+  'Confirmed delete removes the invoice from the list',
+], 'billing');
+
+buildChecklist('s-print', [
+  'Print button opens the print preview modal',
+  'Print preview shows clinic name and address',
+  'Print preview shows patient name and invoice number',
+  'Print preview shows all line items with correct amounts',
+  'Particular bill print shows Sub Total + Tax + Total rows',
+  'Visit bill print does NOT show a tax breakdown row',
+  'Printing (Ctrl+P or browser print) renders cleanly',
+  'Clinic logo appears on print if logo is uploaded in Settings',
+], 'billing');
+</script>
+</body>
+</html>
